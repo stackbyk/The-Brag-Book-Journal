@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Ultimate Brag Book | Livin' My Dream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <section class="announcement-bar" aria-label="Announcement" tabindex="0">
+    <div class="announcement-bar__track">
+      <p class="announcement-bar__message">
+        Includes <strong>Live Art of Bragging Workshop + Community Access</strong><span class="announcement-bar__divider" aria-hidden="true">|</span><strong>Free Shipping across India</strong>
+      </p>
+      <p class="announcement-bar__message announcement-bar__message--duplicate" aria-hidden="true">
+        Includes <strong>Live Art of Bragging Workshop + Community Access</strong><span class="announcement-bar__divider" aria-hidden="true">|</span><strong>Free Shipping across India</strong>
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <section class="product" aria-label="Product">
+      <div class="product-gallery" role="group" aria-label="Product images">
+        <div class="product-gallery__rail">
+          <div class="product-gallery__thumbnails" role="group" aria-label="Choose a product image"></div>
+        </div>
+        <div class="product-gallery__frame">
+          <img class="product-gallery__image" alt="" loading="eager">
+          <video class="product-gallery__video" controls playsinline preload="metadata" loop muted aria-label="Brag Book Journal flip-through" hidden></video>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <p class="product-info__badge">Guided Career &amp; Wins Journal</p>
+        <h1 class="product-info__title">The Brag Book Journal</h1>
+        <p class="product-info__tagline">For those who do great work, yet doubt themselves.</p>
+        <p class="product-info__description">A guided achievement journal + live Art of Bragging workshop to help you articulate the value you bring to the table.</p>
+        <div id="price-block" class="product-purchase">
+          <div class="product-purchase__prices">
+            <span class="product-purchase__saving">Save ₹400</span>
+            <s class="product-purchase__original">₹1,899</s>
+            <strong class="product-purchase__current">₹1,499</strong>
+          </div>
+          <p class="product-purchase__note">Inclusive of taxes &amp; free shipping</p>
+          <hr class="product-purchase__divider">
+          <div class="product-purchase__actions">
+            <div class="product-purchase__stepper">
+              <button type="button" aria-label="Decrease quantity" disabled>−</button>
+              <output aria-label="Quantity">1</output>
+              <button type="button" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="product-purchase__cta">
+              <span class="product-purchase__label">Get My Brag Book <span class="product-purchase__arrow">→</span></span>
+              <span class="product-purchase__confirmation" hidden>Added ✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
