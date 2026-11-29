@@ -1,12 +1,9 @@
 (() => {
   const bar = document.querySelector('.sticky-cta');
   const button = bar.querySelector('button');
-  const label = bar.querySelector('.sticky-cta__label');
-  const confirmation = bar.querySelector('.sticky-cta__confirmation');
   const purchaseRow = document.querySelector('.product-purchase__actions');
   const drawer = document.querySelector('.cart-drawer');
   const thumbnail = bar.querySelector('.sticky-cta__thumbnail');
-  let confirmationTimer;
 
   thumbnail.src = galleryItems.find(({ type }) => type === 'image').src;
   bar.querySelector('.sticky-cta__current').textContent = formatProductPrice(productPricing.price);
@@ -32,22 +29,9 @@
   window.addEventListener('scroll', updateVisibility, { passive: true });
   new MutationObserver(updateVisibility).observe(drawer, { attributes: true, attributeFilter: ['open'] });
 
-  button.addEventListener('click', () => {
-    label.hidden = true;
-    confirmation.hidden = false;
-    window.clearTimeout(confirmationTimer);
-    confirmationTimer = window.setTimeout(() => {
-      label.hidden = false;
-      confirmation.hidden = true;
-    }, 1500);
-
-    button.focus({ preventScroll: true });
-    document.dispatchEvent(new CustomEvent('lmd:add-to-cart', {
-      detail: {
-        productId: 'the-brag-book-journal',
-        quantity: Number(quantityOutput.value) || 1,
-        price: productPricing.price,
-      },
-    }));
-  });
+  registerPurchaseTrigger(
+    button,
+    bar.querySelector('.sticky-cta__label'),
+    bar.querySelector('.sticky-cta__confirmation'),
+  );
 })();

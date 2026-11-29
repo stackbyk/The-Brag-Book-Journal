@@ -11,11 +11,12 @@
   const countBadge = find('count');
   const total = find('total').querySelector('strong');
   const savings = find('savings');
+  const limitNotice = find('limit');
   const status = find('status');
   const template = document.querySelector('#cart-item-template');
   const purchaseButton = document.querySelector('.product-purchase__cta');
-  const storageKey = 'lmd:cart';
-  const maxQuantity = 10;
+  const storageKey = 'lmd-cart-v1';
+  const maxQuantity = maxPurchaseQuantity;
   const formatter = new Intl.NumberFormat('en-IN');
   const formatPrice = (value) => `₹${formatter.format(value)}`;
   const product = {
@@ -29,12 +30,15 @@
   let opener;
   let announcementFrame;
 
-  // Restore quantities against the current product data.
+  // Restore only the versioned cart and repair stale price or quantity data.
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    const item = saved?.items?.find(({ id }) => id === product.id);
-    if (Number.isInteger(item?.quantity) && item.quantity > 0) {
-      cart.items.push({ ...product, quantity: Math.min(item.quantity, maxQuantity) });
+    const item = Array.isArray(saved?.items) && saved.items.find((entry) => entry?.id === product.id);
+    if (item) {
+      const valid = item.price === product.price &&
+        Number.isInteger(item.quantity) && item.quantity >= 1 && item.quantity <= maxQuantity;
+      cart.items.push({ ...product, quantity: valid ? item.quantity : 1 });
+      if (!valid) saveCart();
     }
   } catch {
     // Storage may be disabled or contain invalid data.
@@ -82,6 +86,7 @@
     const saved = cart.items.reduce((sum, item) => sum + (item.comparePrice - item.price) * item.quantity, 0);
     savings.hidden = saved <= 0;
     savings.textContent = saved > 0 ? `You save ${formatPrice(saved)}` : '';
+    limitNotice.hidden = !cart.items.some((item) => item.quantity === maxQuantity);
     empty.hidden = count > 0;
     checkoutButton.disabled = count === 0;
 
@@ -92,25 +97,31 @@
     }
   }
 
-  function commit() {
+  function saveCart() {
     try {
       localStorage.setItem(storageKey, JSON.stringify(cart));
     } catch {
       // Keep the in-memory cart usable when storage is unavailable.
     }
+  }
+
+  function commit() {
+    saveCart();
     render();
     if (drawer.open) announceCart();
   }
 
-  function addItem(id, quantity) {
-    if (id !== product.id || !Number.isInteger(quantity) || quantity < 1) return;
+  function addItem(id, requestedQuantity) {
+    const quantity = Number(requestedQuantity);
+    if (id !== product.id || !Number.isInteger(quantity) || quantity < 1) return false;
     const existing = cart.items.find((item) => item.id === id);
     if (existing) {
-      updateQty(id, existing.quantity + quantity);
-      return;
+      existing.quantity = Math.min(maxQuantity, existing.quantity + quantity);
+    } else {
+      cart.items.push({ ...product, quantity: Math.min(maxQuantity, quantity) });
     }
-    cart.items.push({ ...product, quantity: Math.min(maxQuantity, quantity) });
     commit();
+    return true;
   }
 
   function updateQty(id, quantity) {
@@ -152,13 +163,14 @@
 
   document.addEventListener('lmd:add-to-cart', ({ detail }) => {
     if (detail?.productId !== product.id) return;
-    addItem(detail.productId, detail.quantity);
-    openCart(document.activeElement?.closest('[data-cart-trigger]') ?? purchaseButton);
+    if (addItem(detail.productId, detail.quantity)) {
+      openCart(document.activeElement?.closest('[data-cart-trigger]') ?? purchaseButton);
+    }
   });
 
   list.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-action]');
-    if (!button) return;
+    if (!button || button.disabled) return;
     const id = button.closest('.cart-item').dataset.id;
     const { action } = button.dataset;
     if (action === 'remove') {

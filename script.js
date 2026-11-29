@@ -109,31 +109,60 @@ purchase.querySelector('.product-purchase__saving').textContent = `Save ${format
 const [decrease, increase] = purchase.querySelectorAll('.product-purchase__stepper button');
 const quantityOutput = purchase.querySelector('output');
 const cartButton = purchase.querySelector('.product-purchase__cta');
-const cartLabel = purchase.querySelector('.product-purchase__label');
-const confirmation = purchase.querySelector('.product-purchase__confirmation');
-let quantity = 1;
-let confirmationTimer;
+const maxPurchaseQuantity = 10;
+const purchaseTriggers = [];
+let purchaseLocked = false;
 
-function changeQuantity(offset) {
-  quantity = Math.max(1, Math.min(10, quantity + offset));
-  quantityOutput.value = quantity;
-  decrease.disabled = quantity === 1;
-  increase.disabled = quantity === 10;
+function readPurchaseQuantity() {
+  const quantity = Number.parseInt(quantityOutput.value, 10) || 1;
+  return Math.max(1, Math.min(maxPurchaseQuantity, quantity));
 }
 
-decrease.addEventListener('click', () => changeQuantity(-1));
-increase.addEventListener('click', () => changeQuantity(1));
+function setPurchaseQuantity(value) {
+  const quantity = Math.max(1, Math.min(maxPurchaseQuantity, value));
+  quantityOutput.value = quantity;
+  decrease.disabled = quantity === 1;
+  increase.disabled = quantity === maxPurchaseQuantity;
+}
 
-cartButton.addEventListener('click', () => {
-  cartLabel.hidden = true;
-  confirmation.hidden = false;
-  window.clearTimeout(confirmationTimer);
-  confirmationTimer = window.setTimeout(() => {
-    cartLabel.hidden = false;
-    confirmation.hidden = true;
-  }, 1500);
+decrease.addEventListener('click', () => setPurchaseQuantity(readPurchaseQuantity() - 1));
+increase.addEventListener('click', () => setPurchaseQuantity(readPurchaseQuantity() + 1));
 
-  document.dispatchEvent(new CustomEvent('lmd:add-to-cart', {
-    detail: { productId: 'the-brag-book-journal', quantity, price: productPricing.price },
-  }));
-});
+function setPurchaseConfirmation(active) {
+  for (const { button, label, confirmation } of purchaseTriggers) {
+    button.disabled = active;
+    label.hidden = active;
+    confirmation.hidden = !active;
+  }
+}
+
+function registerPurchaseTrigger(button, label, confirmation) {
+  purchaseTriggers.push({ button, label, confirmation });
+  button.addEventListener('click', () => {
+    if (purchaseLocked) return;
+    purchaseLocked = true;
+
+    const quantity = readPurchaseQuantity();
+    button.focus({ preventScroll: true });
+    document.dispatchEvent(new CustomEvent('lmd:add-to-cart', {
+      detail: { productId: 'the-brag-book-journal', quantity, price: productPricing.price },
+    }));
+    setPurchaseQuantity(1);
+    setPurchaseConfirmation(true);
+
+    window.setTimeout(() => {
+      purchaseLocked = false;
+      setPurchaseConfirmation(false);
+      // The drawer may close before its purchase button is enabled again.
+      if (document.activeElement === document.body) {
+        (button.closest('[inert]') ? cartButton : button).focus({ preventScroll: true });
+      }
+    }, 1500);
+  });
+}
+
+registerPurchaseTrigger(
+  cartButton,
+  purchase.querySelector('.product-purchase__label'),
+  purchase.querySelector('.product-purchase__confirmation'),
+);
