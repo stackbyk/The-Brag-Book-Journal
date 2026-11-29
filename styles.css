@@ -113,6 +113,7 @@ main {
 }
 
 .product {
+  --sticky-top: 72px;
   box-sizing: border-box;
   max-width: 1280px;
   margin-inline: auto;
@@ -120,7 +121,15 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(24px, 4.6875vw, 48px);
-  align-items: start;
+  align-items: stretch;
+}
+
+.product-gallery-column {
+  min-width: 0;
+}
+
+.product :is(h1, h2, .product-accordion__trigger) {
+  scroll-margin-top: 80px;
 }
 
 .product-gallery {
@@ -190,6 +199,27 @@ main {
   overflow: hidden;
   border-radius: 8px;
   background: var(--lmd-lavender);
+}
+
+@media (width >= 1024px) {
+  .gallery-sticky {
+    --gallery-available-height: calc(100vh - var(--sticky-top) - 24px);
+    --gallery-height: min(var(--gallery-available-height), 720px);
+    position: sticky;
+    top: var(--sticky-top);
+    max-height: var(--gallery-available-height);
+  }
+
+  .product-gallery__frame {
+    /* Convert the height limit to a width and keep 4:5 in narrower columns. */
+    width: min(100%, calc(var(--gallery-height) * 4 / 5));
+    justify-self: center;
+  }
+
+  .product-gallery__thumbnails {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
 }
 
 .product-gallery img,
@@ -402,11 +432,15 @@ main {
   box-shadow: 0 0 0 2px var(--lmd-purple);
 }
 
-@media (width < 768px) {
+@media (width < 1024px) {
   .product {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
-    padding: 24px 16px 48px;
+  }
+
+  .gallery-sticky {
+    position: static;
+    max-height: none;
   }
 
   .product-gallery {
@@ -424,6 +458,12 @@ main {
   .product-gallery__thumbnails {
     position: static;
     flex-direction: row;
+  }
+}
+
+@media (width < 768px) {
+  .product {
+    padding: 24px 16px 48px;
   }
 
   .product-info__tagline {

@@ -12,11 +12,13 @@
   <link rel="stylesheet" href="testimonials.css">
   <link rel="stylesheet" href="sticky-cta.css">
   <link rel="stylesheet" href="accordion.css">
+  <link rel="stylesheet" href="diaries.css">
   <script src="script.js" defer></script>
   <script src="cart-drawer.js" defer></script>
   <script src="testimonials.js" defer></script>
   <script src="sticky-cta.js" defer></script>
   <script src="accordion.js" defer></script>
+  <script src="diaries.js" defer></script>
 </head>
 <body>
   <section class="announcement-bar" aria-label="Announcement" tabindex="0">
@@ -32,13 +34,15 @@
 
   <main>
     <section class="product" aria-label="Product">
-      <div class="product-gallery" role="group" aria-label="Product images">
-        <div class="product-gallery__rail">
-          <div class="product-gallery__thumbnails" role="group" aria-label="Choose a product image"></div>
-        </div>
-        <div class="product-gallery__frame">
-          <img class="product-gallery__image" alt="" loading="eager">
-          <video class="product-gallery__video" controls playsinline preload="metadata" loop muted aria-label="Brag Book Journal flip-through" hidden></video>
+      <div class="product-gallery-column">
+        <div class="product-gallery gallery-sticky" role="group" aria-label="Product images">
+          <div class="product-gallery__rail">
+            <div class="product-gallery__thumbnails" role="group" aria-label="Choose a product image"></div>
+          </div>
+          <div class="product-gallery__frame">
+            <img class="product-gallery__image" alt="" loading="eager">
+            <video class="product-gallery__video" controls playsinline preload="metadata" loop muted aria-label="Brag Book Journal flip-through" hidden></video>
+          </div>
         </div>
       </div>
 
@@ -89,6 +93,19 @@
         </section>
         <section id="product-accordion" class="product-accordion" aria-label="Product details"></section>
       </div>
+    </section>
+    <section class="diaries" aria-labelledby="diaries-heading">
+      <header class="diaries__header">
+        <p class="diaries__eyebrow">The Brag Book Diaries</p>
+        <h2 id="diaries-heading">See the book. Hear from its owners.</h2>
+        <p class="diaries__intro">A closer look at the pages, along with experiences shared by people who’ve made it their own.</p>
+        <div class="diaries__scroll-controls">
+          <button type="button" aria-label="Scroll left">‹</button>
+          <button type="button" aria-label="Scroll right">›</button>
+        </div>
+      </header>
+      <div class="diaries__filters" role="group" aria-label="Filter Instagram posts" hidden></div>
+      <div class="diaries__row" role="group" tabindex="0" aria-label="Brag Book diaries, scrollable"></div>
     </section>
   </main>
 
