@@ -1,6 +1,6 @@
 .diaries {
   margin-top: 64px;
-  padding: 72px 0;
+  padding: 72px 0 24px;
   background: #F6F1FF;
   font-family: var(--font-body);
 }
@@ -185,6 +185,32 @@
   visibility: hidden;
 }
 
+.diaries__fallback {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 16px;
+  background: var(--lmd-lavender);
+  color: var(--lmd-purple);
+  text-align: center;
+}
+
+.diaries__fallback p {
+  margin: 0;
+}
+
+.diaries__fallback a {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--lmd-purple);
+  color: var(--lmd-white);
+  font: 700 13px var(--font-body);
+  text-decoration: none;
+}
+
 .diaries__badge {
   position: absolute;
   z-index: 1;
@@ -231,7 +257,7 @@
 
 @media (width < 768px) {
   .diaries {
-    padding-block: 48px;
+    padding-block: 48px 24px;
   }
 
   .diaries__header {

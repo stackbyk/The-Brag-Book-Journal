@@ -13,12 +13,16 @@
   <link rel="stylesheet" href="sticky-cta.css">
   <link rel="stylesheet" href="accordion.css">
   <link rel="stylesheet" href="diaries.css">
+  <link rel="stylesheet" href="community-gallery.css">
+  <link rel="stylesheet" href="story-behind.css">
   <script src="script.js" defer></script>
   <script src="cart-drawer.js" defer></script>
   <script src="testimonials.js" defer></script>
   <script src="sticky-cta.js" defer></script>
   <script src="accordion.js" defer></script>
   <script src="diaries.js" defer></script>
+  <script src="gallery-data.js"></script>
+  <script src="community-gallery.js" defer></script>
 </head>
 <body>
   <section class="announcement-bar" aria-label="Announcement" tabindex="0">
@@ -107,7 +111,56 @@
       <div class="diaries__filters" role="group" aria-label="Filter Instagram posts" hidden></div>
       <div class="diaries__row" role="group" tabindex="0" aria-label="Brag Book diaries, scrollable"></div>
     </section>
+    <section class="community-gallery" aria-label="Community stories and posts" hidden>
+      <div class="community-gallery__controls">
+        <div class="community-gallery__filters" role="group" aria-label="Filter community posts"></div>
+        <div class="community-gallery__arrows">
+          <button type="button" aria-label="Scroll left">‹</button>
+          <button type="button" aria-label="Scroll right">›</button>
+        </div>
+      </div>
+      <div class="community-gallery__row" role="group" tabindex="0" aria-label="Community stories and posts, scrollable"></div>
+    </section>
+    <section class="story-behind" aria-labelledby="story-heading">
+      <div class="story-behind__grid">
+        <div class="story-behind__portrait">
+          <figure class="story-behind__photo" data-story-reveal>
+            <img src="assets/images/shraddha-with-brag-book.jpg.png" alt="CA Shraddha Kalani, founder of Livin' My Dream, holding the Brag Book journal" width="1080" height="1350" loading="lazy" decoding="async">
+          </figure>
+          <div class="story-behind__signature">
+            <p class="story-behind__name">CA Shraddha Kalani</p>
+            <p class="story-behind__role">Founder, Livin’ My Dream</p>
+          </div>
+        </div>
+        <div class="story-behind__text" data-story-reveal>
+          <p class="story-behind__eyebrow">The Story Behind</p>
+          <h2 id="story-heading">The Brag Book began with a struggle I knew well: doing good work, yet constantly questioning whether I was good enough.</h2>
+          <div class="story-behind__body">
+            <p>By 25, I had cleared my CA, finished my master’s, and landed a dream job in Venture Capital- yet I sat in rooms feeling invisible, wondering if I was ever going to be “enough.”</p>
+            <p>That changed the day a mentor told me: <em>confidence isn’t a destination- it’s a daily practice.</em></p>
+            <p>I began saving every work compliment and small win in one place. Whenever self-doubt crept in, I went back to the evidence. If I had done it once, I could do it again.</p>
+            <p>After working with <strong>500+ professionals</strong> at Livin’ My Dream, I saw that exact pattern everywhere: capable, hardworking people who are far more self-critical than self-aware.</p>
+            <p>That’s why I created the Brag Book Journal paired with The Art of Bragging live session and community so you don’t just write your wins down, <strong class="story-behind__accent">you learn to own them out loud.</strong></p>
+            <p>Because the truth is, we are all just trying to grow and become better versions of ourselves.</p>
+            <p>And there’s no fun in doing it all alone. 🙂</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <dialog class="community-lightbox" aria-label="Community stories and posts" aria-modal="true">
+    <button class="community-lightbox__close" type="button" aria-label="Close" autofocus>×</button>
+    <button class="community-lightbox__previous" type="button" aria-label="Previous item">‹</button>
+    <div class="community-lightbox__viewer">
+      <div class="community-lightbox__media"></div>
+      <div class="community-lightbox__caption">
+        <span class="community-lightbox__counter" aria-live="polite"></span>
+        <a target="_blank" rel="noopener noreferrer" hidden>View original ↗</a>
+      </div>
+    </div>
+    <button class="community-lightbox__next" type="button" aria-label="Next item">›</button>
+  </dialog>
 
   <div class="sticky-cta" role="region" aria-label="Quick purchase" aria-hidden="true" inert>
     <img class="sticky-cta__thumbnail" width="44" height="44" alt="">
@@ -180,5 +233,6 @@
       <strong class="cart-item__total"></strong>
     </li>
   </template>
+  <script src="story-behind.js" defer></script>
 </body>
 </html>

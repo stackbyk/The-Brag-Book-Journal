@@ -29,16 +29,24 @@
 
   // Leave loaded frames mounted when other filters are selected.
   const pendingEmbeds = new Map();
+
+  function loadPending(card) {
+    const load = pendingEmbeds.get(card);
+    if (!load) return;
+    pendingEmbeds.delete(card);
+    observer.unobserve(card);
+    load();
+  }
+
+  function loadRemaining() {
+    for (const card of pendingEmbeds.keys()) loadPending(card);
+  }
+
   const observer = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting || target.hidden) continue;
-      const load = pendingEmbeds.get(target);
-      if (!load) continue;
-      observer.unobserve(target);
-      pendingEmbeds.delete(target);
-      load();
+      if (isIntersecting && !target.hidden) loadPending(target);
     }
-  }, { root: row, rootMargin: '0px 400px' });
+  }, { root: null, rootMargin: '0px 600px' });
 
   const cards = diaries.map(({ code, type }, index) => {
     const permalink = `https://www.instagram.com/p/${encodeURIComponent(code)}/`;
@@ -74,7 +82,24 @@
       iframe.setAttribute('scrolling', 'no');
       iframe.setAttribute('allowtransparency', 'true');
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      const timeout = window.setTimeout(() => {
+        const fallback = document.createElement('div');
+        fallback.className = 'diaries__fallback';
+        const message = document.createElement('p');
+        message.textContent = 'Watch this post on Instagram';
+        const open = document.createElement('a');
+        open.href = permalink;
+        open.target = '_blank';
+        open.rel = 'noopener noreferrer';
+        open.textContent = 'Open on Instagram ↗';
+        open.draggable = false;
+        fallback.append(message, open);
+        embed.classList.remove('is-loading');
+        embed.replaceChildren(fallback);
+      }, 8000);
       iframe.addEventListener('load', () => {
+        window.clearTimeout(timeout);
+        if (!iframe.isConnected) return;
         embed.classList.remove('is-loading');
         embed.classList.add('is-loaded');
       }, { once: true });
@@ -82,7 +107,8 @@
       embed.append(iframe);
     });
 
-    observer.observe(card);
+    if (index < 4) loadPending(card);
+    else observer.observe(card);
     return { card, type };
   });
 
@@ -111,6 +137,7 @@
   }
 
   function scrollCard(direction) {
+    loadRemaining();
     const card = row.querySelector('.diaries__card:not([hidden])');
     if (!card) return;
     const stride = card.offsetWidth + parseFloat(getComputedStyle(row).columnGap);
@@ -125,6 +152,7 @@
   scrollLeft.addEventListener('click', () => scrollCard(-1));
   scrollRight.addEventListener('click', () => scrollCard(1));
   row.addEventListener('scroll', updateScrollControls, { passive: true });
+  row.addEventListener('scroll', loadRemaining, { passive: true, once: true });
   new ResizeObserver(updateScrollControls).observe(row);
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) fade?.cancel();
