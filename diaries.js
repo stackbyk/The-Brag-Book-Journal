@@ -46,7 +46,7 @@
     for (const { target, isIntersecting } of entries) {
       if (isIntersecting && !target.hidden) loadPending(target);
     }
-  }, { root: null, rootMargin: '0px 600px' });
+  }, { root: null, rootMargin: '0px 800px' });
 
   const cards = diaries.map(({ code, type }, index) => {
     const permalink = `https://www.instagram.com/p/${encodeURIComponent(code)}/`;
@@ -55,6 +55,16 @@
 
     const embed = document.createElement('div');
     embed.className = 'diaries__embed';
+    const iframe = document.createElement('iframe');
+    iframe.title = `Instagram post ${index + 1} on the Brag Book`;
+    iframe.setAttribute('frameborder', '0');
+    iframe.setAttribute('scrolling', 'no');
+    iframe.setAttribute('allowtransparency', 'true');
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    if (index < 4) iframe.src = `${permalink}embed/`;
+    else iframe.loading = 'lazy';
+    embed.append(iframe);
     card.append(embed);
     if (labels[type]) {
       const badge = document.createElement('span');
@@ -74,41 +84,10 @@
     card.append(link);
     row.append(card);
 
-    pendingEmbeds.set(card, () => {
-      embed.classList.add('is-loading');
-      const iframe = document.createElement('iframe');
-      iframe.title = `Instagram post ${index + 1} on the Brag Book`;
-      iframe.setAttribute('frameborder', '0');
-      iframe.setAttribute('scrolling', 'no');
-      iframe.setAttribute('allowtransparency', 'true');
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      const timeout = window.setTimeout(() => {
-        const fallback = document.createElement('div');
-        fallback.className = 'diaries__fallback';
-        const message = document.createElement('p');
-        message.textContent = 'Watch this post on Instagram';
-        const open = document.createElement('a');
-        open.href = permalink;
-        open.target = '_blank';
-        open.rel = 'noopener noreferrer';
-        open.textContent = 'Open on Instagram ↗';
-        open.draggable = false;
-        fallback.append(message, open);
-        embed.classList.remove('is-loading');
-        embed.replaceChildren(fallback);
-      }, 8000);
-      iframe.addEventListener('load', () => {
-        window.clearTimeout(timeout);
-        if (!iframe.isConnected) return;
-        embed.classList.remove('is-loading');
-        embed.classList.add('is-loaded');
-      }, { once: true });
-      iframe.src = `${permalink}embed/`;
-      embed.append(iframe);
-    });
-
-    if (index < 4) loadPending(card);
-    else observer.observe(card);
+    if (index >= 4) {
+      pendingEmbeds.set(card, () => { iframe.src = `${permalink}embed/`; });
+      observer.observe(card);
+    }
     return { card, type };
   });
 
@@ -163,7 +142,6 @@
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
     suppressClick = false;
     drag = { id: event.pointerId, x: event.clientX, start: row.scrollLeft };
-    row.classList.add('is-pointer-down');
   });
   row.addEventListener('pointermove', (event) => {
     if (event.pointerId !== drag?.id) return;
@@ -180,7 +158,7 @@
   function finishDrag(event) {
     if (event.pointerId !== drag?.id) return;
     drag = undefined;
-    row.classList.remove('is-dragging', 'is-pointer-down');
+    row.classList.remove('is-dragging');
   }
 
   window.addEventListener('pointerup', finishDrag);
