@@ -8,7 +8,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cart-drawer.css">
+  <link rel="stylesheet" href="testimonials.css">
+  <link rel="stylesheet" href="sticky-cta.css">
+  <link rel="stylesheet" href="accordion.css">
   <script src="script.js" defer></script>
+  <script src="cart-drawer.js" defer></script>
+  <script src="testimonials.js" defer></script>
+  <script src="sticky-cta.js" defer></script>
+  <script src="accordion.js" defer></script>
 </head>
 <body>
   <section class="announcement-bar" aria-label="Announcement" tabindex="0">
@@ -41,9 +49,9 @@
         <p class="product-info__description">A guided achievement journal + live Art of Bragging workshop to help you articulate the value you bring to the table.</p>
         <div id="price-block" class="product-purchase">
           <div class="product-purchase__prices">
-            <span class="product-purchase__saving">Save ₹400</span>
-            <s class="product-purchase__original">₹1,899</s>
             <strong class="product-purchase__current">₹1,499</strong>
+            <s class="product-purchase__original">₹1,899</s>
+            <span class="product-purchase__saving"></span>
           </div>
           <p class="product-purchase__note">Inclusive of taxes &amp; free shipping</p>
           <hr class="product-purchase__divider">
@@ -59,8 +67,100 @@
             </button>
           </div>
         </div>
+
+        <section class="testimonials" aria-roledescription="carousel" aria-label="Words from the users" tabindex="0">
+          <header class="testimonials__header">
+            <h2>Words from the users</h2>
+            <span class="testimonials__counter" aria-live="off" aria-atomic="true"></span>
+          </header>
+          <div class="testimonials__slides"></div>
+          <footer class="testimonials__footer">
+            <p>A little love, shared with us.</p>
+            <div class="testimonials__controls">
+              <button type="button" aria-label="Previous testimonial"><span aria-hidden="true">‹</span></button>
+              <button type="button" aria-label="Next testimonial"><span aria-hidden="true">›</span></button>
+            </div>
+          </footer>
+        </section>
+
+        <section id="product-description" class="product-description" aria-label="About the Brag Book">
+          <p class="product-description__lead">For the one who does so much, but often forgets to give themselves the credit.</p>
+          <p class="product-description__body">Turn the work you do into achievements you can recognise, remember, and talk about. The Brag Book is a guided journal to help you notice the wins you overlook, acknowledge your contribution, and find the words to explain your value- in an appraisal, interview, client pitch, or everyday conversation. With <strong>19 guided sections</strong>, <strong>60+ prompts</strong>, a <strong>live Art of Bragging workshop</strong>, and <strong>community access with monthly practice</strong>, it helps you document your journey from “I think I can” to “I know I did.”</p>
+        </section>
+        <section id="product-accordion" class="product-accordion" aria-label="Product details"></section>
       </div>
     </section>
   </main>
+
+  <div class="sticky-cta" role="region" aria-label="Quick purchase" aria-hidden="true" inert>
+    <img class="sticky-cta__thumbnail" width="44" height="44" alt="">
+    <span class="sticky-cta__title">The Brag Book Journal</span>
+    <div class="sticky-cta__prices">
+      <strong class="sticky-cta__current"></strong>
+      <s class="sticky-cta__original"></s>
+    </div>
+    <button class="sticky-cta__button" type="button" data-cart-trigger tabindex="-1">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M5 8h14l1 13H4L5 8Z M9 10V6a3 3 0 0 1 6 0v4"/>
+      </svg>
+      <span class="sticky-cta__label">Get My Brag Book →</span>
+      <span class="sticky-cta__confirmation" hidden>Added ✓</span>
+    </button>
+  </div>
+
+  <dialog class="cart-drawer" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-drawer__panel">
+      <header class="cart-drawer__header">
+        <h2>My Cart <span class="cart-drawer__count">0</span></h2>
+        <button type="button" class="cart-drawer__close" aria-label="Close cart" autofocus>×</button>
+      </header>
+      <div class="cart-drawer__status" aria-live="polite" aria-atomic="true"></div>
+      <div class="cart-drawer__body">
+        <ul class="cart-drawer__items"></ul>
+        <div class="cart-drawer__empty" hidden>
+          <p>Your cart is empty</p>
+          <button type="button" class="cart-drawer__continue">Continue shopping</button>
+        </div>
+        <div class="cart-drawer__discount">
+          <button type="button" class="cart-drawer__discount-toggle" aria-expanded="false" aria-controls="cart-discount-fields">
+            Discount <span aria-hidden="true">+</span>
+          </button>
+          <div id="cart-discount-fields" class="cart-drawer__discount-fields" hidden>
+            <input type="text" aria-label="Discount code" placeholder="Discount code">
+            <button type="button">Apply</button>
+          </div>
+        </div>
+      </div>
+      <footer class="cart-drawer__footer">
+        <p class="cart-drawer__total">Estimated total <strong>₹0</strong></p>
+        <p class="cart-drawer__savings" hidden></p>
+        <p class="cart-drawer__note">Inclusive of taxes &amp; free shipping.</p>
+        <button type="button" class="cart-drawer__checkout" disabled>Checkout</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <template id="cart-item-template">
+    <li class="cart-item">
+      <img class="cart-item__image" width="80" height="80" alt="">
+      <div class="cart-item__info">
+        <h3 class="cart-item__title"></h3>
+        <p class="cart-item__prices"><strong></strong><s></s><span></span></p>
+        <div class="cart-item__actions">
+          <div class="cart-item__stepper">
+            <button type="button" data-action="decrease" aria-label="Decrease quantity">−</button>
+            <output aria-label="Quantity">1</output>
+            <button type="button" data-action="increase" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="cart-item__remove" data-action="remove" aria-label="Remove item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <strong class="cart-item__total"></strong>
+    </li>
+  </template>
 </body>
 </html>

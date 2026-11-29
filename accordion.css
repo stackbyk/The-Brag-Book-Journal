@@ -1,0 +1,100 @@
+.product-accordion {
+  margin-top: 24px;
+  border-top: 1px solid #E5E0EE;
+  font-family: var(--font-body);
+}
+
+.product-accordion__row {
+  border-bottom: 1px solid #E5E0EE;
+}
+
+.product-accordion__heading {
+  margin: 0;
+}
+
+.product-accordion__trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 4px;
+  border: 0;
+  background: none;
+  color: #1E1A33;
+  font: 500 16px / 1.4 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.product-accordion__trigger[aria-expanded="true"] {
+  color: var(--lmd-purple);
+}
+
+.product-accordion__trigger:focus-visible {
+  outline: 3px solid var(--lmd-lime);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--lmd-purple);
+}
+
+.product-accordion__chevron {
+  flex: none;
+  color: #4A4560;
+  transition: transform 200ms ease;
+}
+
+.product-accordion__trigger[aria-expanded="true"] .product-accordion__chevron {
+  transform: rotate(180deg);
+  color: var(--lmd-purple);
+}
+
+.product-accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 250ms ease;
+}
+
+.product-accordion__panel:not([inert]) {
+  grid-template-rows: 1fr;
+}
+
+/* Keep panel padding out of the grid track's minimum height. */
+.product-accordion__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.product-accordion__content {
+  padding: 4px 4px 20px;
+  color: #4A4560;
+  font: 400 14.5px / 1.7 var(--font-body);
+}
+
+.product-accordion__content :is(p, ul, ol) {
+  margin: 0;
+}
+
+.product-accordion__content :is(ul, ol) {
+  padding-inline-start: 20px;
+}
+
+.product-accordion__content li + li {
+  margin-top: 8px;
+}
+
+.product-accordion__content li::marker {
+  color: var(--lmd-purple);
+}
+
+.product-accordion__content strong {
+  color: #1E1A33;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-accordion__panel,
+  .product-accordion__chevron {
+    transition: none;
+  }
+}

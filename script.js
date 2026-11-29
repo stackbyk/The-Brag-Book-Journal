@@ -14,7 +14,6 @@ const galleryItems = [
   { type: 'image', src: 'assets/images/career-timeline.png', alt: 'The Career Timeline exercise inside the Brag Book Journal' },
   { type: 'image', src: 'assets/images/compliment-jar-slider.png', alt: 'The Compliment Jar page inside the Brag Book Journal' },
   { type: 'image', src: 'assets/images/sticker-page.png', alt: 'The Brag Book Journal sheet of motivational stickers' },
-  { type: 'image', src: 'assets/images/detailed-slider.jpg', alt: 'A close-up of the Brag Book Journal hardbound finish' },
   { type: 'image', src: guidedPrompts, alt: 'Inside the Brag Book: beautifully illustrated sliders, guided prompts and thoughtfully designed activity pages' },
   { type: 'video', src: 'assets/video/Website_video.mp4', poster: guidedPrompts, alt: 'Brag Book Journal flip-through' },
 ];
@@ -99,6 +98,14 @@ reducedMotion.addEventListener('change', () => {
 showImage(0, false);
 
 const purchase = document.querySelector('.product-purchase');
+const productPricing = { price: 1499, comparePrice: 1899 };
+const productPriceFormatter = new Intl.NumberFormat('en-IN');
+const formatProductPrice = (price) => `₹${productPriceFormatter.format(price)}`;
+
+purchase.querySelector('.product-purchase__current').textContent = formatProductPrice(productPricing.price);
+purchase.querySelector('.product-purchase__original').textContent = formatProductPrice(productPricing.comparePrice);
+purchase.querySelector('.product-purchase__saving').textContent = `Save ${formatProductPrice(productPricing.comparePrice - productPricing.price)}`;
+
 const [decrease, increase] = purchase.querySelectorAll('.product-purchase__stepper button');
 const quantityOutput = purchase.querySelector('output');
 const cartButton = purchase.querySelector('.product-purchase__cta');
@@ -127,6 +134,6 @@ cartButton.addEventListener('click', () => {
   }, 1500);
 
   document.dispatchEvent(new CustomEvent('lmd:add-to-cart', {
-    detail: { productId: 'the-brag-book-journal', quantity, price: 1499 },
+    detail: { productId: 'the-brag-book-journal', quantity, price: productPricing.price },
   }));
 });
