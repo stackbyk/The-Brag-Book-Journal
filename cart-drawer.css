@@ -71,7 +71,8 @@ html:has(.cart-drawer[open]) {
   align-items: center;
   gap: 10px;
   margin: 0;
-  font: italic 700 32px / 1.1 var(--font-heading);
+  font: italic var(--fw-heading) var(--fs-heading) / var(--lh-heading) var(--font-heading);
+  letter-spacing: normal;
 }
 
 .cart-drawer__count {
@@ -82,7 +83,8 @@ html:has(.cart-drawer[open]) {
   border-radius: 999px;
   background: var(--lmd-lavender);
   color: var(--lmd-purple);
-  font: 700 13px var(--font-body);
+  font: var(--fw-body) var(--fs-subheading) / var(--lh-subheading) var(--font-body);
+  letter-spacing: normal;
 }
 
 .cart-drawer button,
@@ -158,8 +160,10 @@ html:has(.cart-drawer[open]) {
 
 .cart-item__title {
   margin: 0;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-subheading);
+  line-height: var(--lh-subheading);
+  letter-spacing: normal;
 }
 
 .cart-item__prices {
@@ -278,7 +282,9 @@ html:has(.cart-drawer[open]) {
 .cart-drawer__savings,
 .cart-drawer__note {
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-body);
+  line-height: var(--lh-body);
 }
 
 .cart-drawer__note {

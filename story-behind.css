@@ -48,23 +48,26 @@
 .story-behind__eyebrow {
   margin: 0;
   color: var(--lmd-purple);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
   text-transform: uppercase;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-subheading);
+  line-height: var(--lh-subheading);
+  letter-spacing: var(--ls-uppercase);
 }
 
 .story-behind h2 {
   margin: 10px 0 24px;
   color: #1E1A33;
-  font: italic 400 clamp(28px, 3vw, 40px) / 1.25 var(--font-heading);
+  font: italic var(--fw-heading) var(--fs-heading) / var(--lh-heading) var(--font-heading);
+  letter-spacing: normal;
 }
 
 .story-behind__body {
   color: #4A4560;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1.8;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-body);
+  line-height: var(--lh-body);
+  letter-spacing: normal;
 }
 
 .story-behind__body p {
@@ -74,7 +77,6 @@
 .story-behind__body em {
   color: var(--lmd-purple);
   font-family: var(--font-heading);
-  font-size: 23px;
 }
 
 .story-behind__body strong {
@@ -93,16 +95,18 @@
 .story-behind__name {
   margin: 0;
   color: var(--lmd-purple);
-  font: italic 400 30px / 1.15 var(--font-heading);
+  font: italic var(--fw-subheading) var(--fs-subheading) / var(--lh-subheading) var(--font-heading);
+  letter-spacing: normal;
 }
 
 .story-behind__role {
   margin: 6px 0 0;
   color: #4A4560;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
   text-transform: uppercase;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-body);
+  line-height: var(--lh-body);
+  letter-spacing: normal;
 }
 
 @media (width < 900px) {
@@ -122,13 +126,6 @@
     justify-self: center;
   }
 
-  .story-behind__body {
-    font-size: 16.5px;
-  }
-
-  .story-behind__name {
-    font-size: 26px;
-  }
 }
 
 @media (width < 768px) {

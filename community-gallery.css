@@ -175,8 +175,9 @@
 .community-gallery__badge {
   left: 12px;
   padding-inline: 8px;
-  font: 700 11px var(--font-body);
   text-transform: uppercase;
+  font: var(--fw-subheading) var(--fs-subheading) / var(--lh-subheading) var(--font-body);
+  letter-spacing: var(--ls-uppercase);
 }
 
 .community-gallery__play {
@@ -237,7 +238,10 @@ html:has(.community-lightbox[open]) {
   justify-content: center;
   gap: 16px;
   min-height: 36px;
-  font-size: 13px;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-body);
+  line-height: var(--lh-subheading);
+  letter-spacing: normal;
 }
 
 .community-lightbox__caption a {

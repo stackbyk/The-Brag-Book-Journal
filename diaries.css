@@ -24,24 +24,28 @@
 .diaries__eyebrow {
   margin: 0 0 12px;
   color: var(--lmd-purple);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
   text-transform: uppercase;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-subheading);
+  line-height: var(--lh-subheading);
+  letter-spacing: var(--ls-uppercase);
 }
 
 .diaries__header h2 {
   margin: 0;
   color: #1E1A33;
-  font: italic 400 clamp(30px, 4vw, 52px) / 1.15 var(--font-heading);
+  font: italic var(--fw-heading) var(--fs-heading) / var(--lh-heading) var(--font-heading);
+  letter-spacing: normal;
 }
 
 .diaries__intro {
   max-width: 560px;
   margin: 14px auto 0;
   color: #4A4560;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-body);
+  line-height: var(--lh-body);
+  letter-spacing: normal;
 }
 
 .diaries__scroll-controls {
@@ -174,8 +178,11 @@
   border-radius: 999px;
   background: var(--lmd-white);
   color: var(--lmd-purple);
-  font: 500 12px var(--font-body);
   pointer-events: none;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-subheading);
+  line-height: var(--lh-subheading);
+  letter-spacing: normal;
 }
 
 .diaries__permalink {
@@ -184,8 +191,11 @@
   padding: 6px 8px;
   border-radius: 8px;
   color: var(--lmd-purple);
-  font: 500 13px var(--font-body);
   text-decoration: none;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-subheading);
+  line-height: var(--lh-subheading);
+  letter-spacing: normal;
 }
 
 .diaries__permalink:hover {

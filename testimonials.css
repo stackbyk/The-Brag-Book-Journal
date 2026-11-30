@@ -24,18 +24,21 @@
 
 .testimonials__header h2 {
   margin: 0;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
   text-transform: uppercase;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-subheading);
+  line-height: var(--lh-subheading);
+  letter-spacing: var(--ls-uppercase);
 }
 
 .testimonials__counter {
   color: color-mix(in srgb, var(--lmd-purple) 70%, transparent);
-  font-size: 12px;
-  font-weight: 500;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-body);
+  line-height: var(--lh-subheading);
+  letter-spacing: normal;
 }
 
 .testimonials__slides {
@@ -57,24 +60,33 @@
 
 .testimonials__slide blockquote {
   margin: 14px 0 12px;
-  font: 400 clamp(15px, 1.15vw, 18px) / 1.5 var(--font-heading);
   text-align: left;
+  font: var(--fw-body) var(--fs-body) / var(--lh-body) var(--font-heading);
+  letter-spacing: normal;
 }
 
 .testimonials__slide figcaption {
   margin-bottom: 14px;
-  font-size: 12.5px;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-body);
+  line-height: var(--lh-body);
+  letter-spacing: normal;
 }
 
 .testimonials__author {
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-subheading);
+  line-height: var(--lh-subheading);
+  letter-spacing: normal;
 }
 
 .testimonials__role,
 .testimonials__footer p {
   color: #4A4560;
-  font-size: 12.5px;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-body);
+  line-height: var(--lh-body);
+  letter-spacing: normal;
 }
 
 .testimonials__footer {

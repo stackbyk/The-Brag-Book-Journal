@@ -23,9 +23,10 @@
   border: 0;
   background: none;
   color: #1E1A33;
-  font: 500 16px / 1.4 var(--font-body);
   text-align: left;
   cursor: pointer;
+  font: var(--fw-subheading) var(--fs-subheading) / var(--lh-subheading) var(--font-body);
+  letter-spacing: normal;
 }
 
 .product-accordion__trigger[aria-expanded="true"] {
@@ -68,7 +69,8 @@
 .product-accordion__content {
   padding: 4px 4px 20px;
   color: #4A4560;
-  font: 400 14.5px / 1.7 var(--font-body);
+  font: var(--fw-body) var(--fs-body) / var(--lh-body) var(--font-body);
+  letter-spacing: normal;
 }
 
 .product-accordion__content :is(p, ul, ol) {

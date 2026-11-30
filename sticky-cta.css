@@ -43,10 +43,12 @@ body {
   max-width: 180px;
   overflow: hidden;
   color: #1E1A33;
-  font-size: 14px;
-  font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: var(--fs-subheading);
+  font-weight: var(--fw-subheading);
+  line-height: var(--lh-subheading);
+  letter-spacing: normal;
 }
 
 .sticky-cta__prices {
