@@ -3,7 +3,7 @@
     {
       name: 'Nikita Singh',
       role: 'Founder, Aam Pannaa Creations & Author',
-      quote: 'For the longest time, the word ‘brag’ felt loud or boastful. The Brag Book changed that- creating space for self-appreciation without guilt, and reminding me that celebrating the smallest wins counts just as much as major milestones.',
+      quote: "For the longest time, the word 'brag' felt loud or boastful. The Brag Book changed that- creating space for self-appreciation without guilt, and reminding me that celebrating the smallest wins counts just as much as major milestones.",
     },
     {
       name: 'Amruta Shah',
@@ -41,7 +41,7 @@
     const authorRole = document.createElement('span');
     authorName.className = 'testimonials__author';
     authorRole.className = 'testimonials__role';
-    authorName.textContent = `— ${name}`;
+    authorName.textContent = `- ${name}`;
     authorRole.textContent = role;
     const separator = document.createElement('span');
     separator.className = 'testimonials__author-separator';

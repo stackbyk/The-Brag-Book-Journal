@@ -3,11 +3,11 @@ if (window.galleryItems?.length) {
 }
 
 function initializeCommunityGallery(galleryItems, scriptUrl) {
-  const section = document.querySelector('.community-gallery');
+  const section = document.querySelector('#testimonials-wall');
+  const dialog = document.querySelector('.community-lightbox');
   const row = section.querySelector('.community-gallery__row');
   const filters = section.querySelector('.community-gallery__filters');
   const [left, right] = section.querySelectorAll('.community-gallery__arrows button');
-  const dialog = document.querySelector('.community-lightbox');
   const close = dialog.querySelector('.community-lightbox__close');
   const previous = dialog.querySelector('.community-lightbox__previous');
   const next = dialog.querySelector('.community-lightbox__next');
@@ -17,8 +17,8 @@ function initializeCommunityGallery(galleryItems, scriptUrl) {
   const cart = document.querySelector('.cart-drawer');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const desktopPointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const filterLabels = { all: 'All', story: 'Stories', repost: 'Reposts', linkedin: 'LinkedIn' };
-  const badgeLabels = { story: 'Story', repost: 'Repost', linkedin: 'LinkedIn' };
+  const filterLabels = { all: 'All', story: 'Stories', linkedin: 'LinkedIn', testimonial: 'Customer Testimonials' };
+  const badgeLabels = { story: 'Story', linkedin: 'LinkedIn', testimonial: 'Testimonial' };
   const typeCount = {};
   const pending = new Map();
   let filter = 'all';
@@ -73,19 +73,22 @@ function initializeCommunityGallery(galleryItems, scriptUrl) {
     card.className = 'community-gallery__card';
     card.style.setProperty('--community-ratio', item.width / item.height);
     card.setAttribute('aria-haspopup', 'dialog');
-    card.setAttribute('aria-label', item.media === 'video' ? 'Play story video' :
-      `Open ${item.type === 'linkedin' ? 'LinkedIn post' : item.type} ${number}`);
+    const label = { linkedin: 'LinkedIn post', story: 'story', testimonial: 'customer testimonial' }[item.type];
+    card.setAttribute('aria-label', item.media === 'video' ? 'Play story video' : `Open ${label} ${number}`);
 
     const preview = document.createElement('span');
     preview.className = 'community-gallery__preview';
-    const badge = document.createElement('span');
-    badge.className = 'community-gallery__badge';
-    badge.setAttribute('aria-hidden', 'true');
-    badge.textContent = badgeLabels[item.type];
-    if (item.type === 'linkedin') {
-      badge.insertAdjacentHTML('afterbegin', '<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2" fill="currentColor"/><path d="M4.4 7.1v5m0-7.5v.2m3.2 7.3v-5m0 2a2 2 0 0 1 4 0v3" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>');
+    card.append(preview);
+    if (badgeLabels[item.type]) {
+      const badge = document.createElement('span');
+      badge.className = 'community-gallery__badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = badgeLabels[item.type];
+      if (item.type === 'linkedin') {
+        badge.insertAdjacentHTML('afterbegin', '<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2" fill="currentColor"/><path d="M4.4 7.1v5m0-7.5v.2m3.2 7.3v-5m0 2a2 2 0 0 1 4 0v3" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>');
+      }
+      card.append(badge);
     }
-    card.append(preview, badge);
     row.append(card);
     const entry = { item, card, failed: false };
 
@@ -267,7 +270,7 @@ function initializeCommunityGallery(galleryItems, scriptUrl) {
   }
 
   function open(entry) {
-    if (cart.open || dialog.open) return;
+    if (cart.open || document.querySelector('.community-lightbox[open]')) return;
     stopPreview();
     opener = entry.card;
     show(entry);

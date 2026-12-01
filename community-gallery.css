@@ -63,7 +63,7 @@
   border-radius: 999px;
   background: transparent;
   color: var(--lmd-purple);
-  font: 500 13px var(--font-body);
+  font: var(--fw-body) 13px var(--font-body);
   cursor: pointer;
 }
 
@@ -168,7 +168,6 @@
   min-height: 24px;
   border-radius: 999px;
   background: var(--lmd-white);
-  color: var(--lmd-purple);
   pointer-events: none;
 }
 
@@ -176,13 +175,12 @@
   left: 12px;
   padding-inline: 8px;
   text-transform: uppercase;
-  font: var(--fw-subheading) var(--fs-subheading) / var(--lh-subheading) var(--font-body);
-  letter-spacing: var(--ls-uppercase);
 }
 
 .community-gallery__play {
   right: 12px;
   width: 24px;
+  color: var(--lmd-purple);
 }
 
 .community-gallery :focus-visible,

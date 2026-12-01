@@ -6,7 +6,7 @@
   <title>The Ultimate Brag Book | Livin' My Dream</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="cart-drawer.css">
   <link rel="stylesheet" href="testimonials.css">
@@ -52,9 +52,9 @@
       </div>
 
       <div class="product-info">
-        <p class="product-info__badge">Guided Career &amp; Wins Journal</p>
+        <p class="product-info__badge type-subheading">Guided Career &amp; Wins Journal</p>
         <h1 class="product-info__title">The Brag Book Journal</h1>
-        <p class="product-info__tagline">For those who do great work, yet doubt themselves.</p>
+        <p class="product-info__tagline type-subheading">For those who do great work, yet doubt themselves.</p>
         <p class="product-info__description">A guided achievement journal + live Art of Bragging workshop to help you articulate the value you bring to the table.</p>
         <div id="price-block" class="product-purchase">
           <div class="product-purchase__prices">
@@ -79,12 +79,12 @@
 
         <section class="testimonials" aria-roledescription="carousel" aria-label="Customer testimonials" tabindex="0">
           <header class="testimonials__header">
-            <h2>Customer Testimonials</h2>
+            <h2 class="type-subheading">Customer Testimonials</h2>
             <span class="testimonials__counter" aria-live="off" aria-atomic="true"></span>
           </header>
           <div class="testimonials__slides"></div>
           <footer class="testimonials__footer">
-            <p>A little love, shared with us.</p>
+            <a class="testimonials__more" href="#testimonials-wall" aria-label="Read more customer testimonials">Read more →</a>
             <div class="testimonials__controls">
               <button type="button" aria-label="Previous testimonial"><span aria-hidden="true">‹</span></button>
               <button type="button" aria-label="Next testimonial"><span aria-hidden="true">›</span></button>
@@ -93,26 +93,20 @@
         </section>
 
         <section id="product-description" class="product-description" aria-label="About the Brag Book">
-          <p class="product-description__lead">For the one who does so much, but often forgets to give themselves the credit.</p>
-          <p class="product-description__body">Turn the work you do into achievements you can recognise, remember, and talk about. The Brag Book is a guided journal to help you notice the wins you overlook, acknowledge your contribution, and find the words to explain your value- in an appraisal, interview, client pitch, or everyday conversation. With <strong>19 guided sections</strong>, <strong>60+ prompts</strong>, a <strong>live Art of Bragging workshop</strong>, and <strong>community access with monthly practice</strong>, it helps you document your journey from “I think I can” to “I know I did.”</p>
+          <p class="product-description__lead">For the one who shows up, gets things done, and still forgets to give themselves credit.</p>
+          <p class="product-description__body">You put so much care into your work yet the moment it’s done, you brush it off and rush straight to the next thing. The Brag Book is a gentle, guided space to help you pause, notice the wins you usually overlook, and finally find the words to own your story.</p>
         </section>
         <section id="product-accordion" class="product-accordion" aria-label="Product details"></section>
       </div>
     </section>
-    <section class="diaries" aria-labelledby="diaries-heading">
+    <section class="diaries-introduction" aria-labelledby="diaries-heading">
       <header class="diaries__header">
-        <p class="diaries__eyebrow">The Brag Book Diaries</p>
+        <p class="diaries__eyebrow type-subheading">The Brag Book Diaries</p>
         <h2 id="diaries-heading">See the book. Hear from its owners.</h2>
         <p class="diaries__intro">A closer look at the pages, along with experiences shared by people who’ve made it their own.</p>
-        <div class="diaries__scroll-controls">
-          <button type="button" aria-label="Scroll left">‹</button>
-          <button type="button" aria-label="Scroll right">›</button>
-        </div>
       </header>
-      <div class="diaries__filters" role="group" aria-label="Filter Instagram posts" hidden></div>
-      <div class="diaries__row" role="group" tabindex="0" aria-label="Brag Book diaries, scrollable"></div>
     </section>
-    <section class="community-gallery" aria-label="Community stories and posts" hidden>
+    <section id="testimonials-wall" class="community-gallery" aria-label="Community stories and posts" hidden>
       <div class="community-gallery__controls">
         <div class="community-gallery__filters" role="group" aria-label="Filter community posts"></div>
         <div class="community-gallery__arrows">
@@ -121,6 +115,14 @@
         </div>
       </div>
       <div class="community-gallery__row" role="group" tabindex="0" aria-label="Community stories and posts, scrollable"></div>
+    </section>
+    <section class="diaries" aria-label="Video testimonials">
+      <div class="diaries__scroll-controls">
+        <button type="button" aria-label="Scroll left">‹</button>
+        <button type="button" aria-label="Scroll right">›</button>
+      </div>
+      <div class="diaries__filters" role="group" aria-label="Filter Instagram posts" hidden></div>
+      <div class="diaries__row" role="group" tabindex="0" aria-label="Brag Book diaries, scrollable"></div>
     </section>
     <section class="story-behind" aria-labelledby="story-heading">
       <div class="story-behind__grid">
@@ -134,7 +136,7 @@
           </div>
         </div>
         <div class="story-behind__text" data-story-reveal>
-          <p class="story-behind__eyebrow">The Story Behind</p>
+          <p class="story-behind__eyebrow type-subheading">The Story Behind</p>
           <h2 id="story-heading">The Brag Book began with a struggle I knew well: doing good work, yet constantly questioning whether I was good enough.</h2>
           <div class="story-behind__body">
             <p>By 25, I had cleared my CA, finished my master’s, and landed a dream job in Venture Capital- yet I sat in rooms feeling invisible, wondering if I was ever going to be “enough.”</p>

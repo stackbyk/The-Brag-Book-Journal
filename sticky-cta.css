@@ -42,13 +42,8 @@ body {
   min-width: 0;
   max-width: 180px;
   overflow: hidden;
-  color: #1E1A33;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: var(--fs-subheading);
-  font-weight: var(--fw-subheading);
-  line-height: var(--lh-subheading);
-  letter-spacing: normal;
 }
 
 .sticky-cta__prices {
@@ -65,9 +60,8 @@ body {
 }
 
 .sticky-cta__original {
-  color: #8A8599;
+  color: var(--color-body);
   font-size: 13px;
-  font-weight: 500;
 }
 
 .sticky-cta__button {
@@ -81,7 +75,7 @@ body {
   border-radius: 12px;
   background: var(--lmd-purple);
   color: var(--lmd-white);
-  font: 700 13px / 1.2 var(--font-body);
+  font: 400 13px / 1.2 var(--font-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;

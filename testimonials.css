@@ -3,7 +3,6 @@
   width: 100%;
   margin-block: 32px 24px;
   padding: 20px 32px;
-  color: var(--lmd-purple);
   border: 1px solid var(--lmd-lilac);
   border-radius: 16px;
   background: color-mix(in srgb, var(--lmd-lavender) 48%, var(--lmd-white));
@@ -25,10 +24,6 @@
 .testimonials__header h2 {
   margin: 0;
   text-transform: uppercase;
-  font-size: var(--fs-subheading);
-  font-weight: var(--fw-subheading);
-  line-height: var(--lh-subheading);
-  letter-spacing: var(--ls-uppercase);
 }
 
 .testimonials__counter {
@@ -36,7 +31,6 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   font-size: var(--fs-subheading);
-  font-weight: var(--fw-body);
   line-height: var(--lh-subheading);
   letter-spacing: normal;
 }
@@ -61,32 +55,10 @@
 .testimonials__slide blockquote {
   margin: 14px 0 12px;
   text-align: left;
-  font: var(--fw-body) var(--fs-body) / var(--lh-body) var(--font-heading);
-  letter-spacing: normal;
 }
 
 .testimonials__slide figcaption {
   margin-bottom: 14px;
-  font-size: var(--fs-body);
-  font-weight: var(--fw-body);
-  line-height: var(--lh-body);
-  letter-spacing: normal;
-}
-
-.testimonials__author {
-  font-size: var(--fs-subheading);
-  font-weight: var(--fw-subheading);
-  line-height: var(--lh-subheading);
-  letter-spacing: normal;
-}
-
-.testimonials__role,
-.testimonials__footer p {
-  color: #4A4560;
-  font-size: var(--fs-body);
-  font-weight: var(--fw-body);
-  line-height: var(--lh-body);
-  letter-spacing: normal;
 }
 
 .testimonials__footer {
@@ -94,8 +66,34 @@
   border-top: 1px solid rgba(71, 44, 125, 0.2);
 }
 
-.testimonials__footer p {
-  margin: 0;
+.testimonials__more {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.testimonials__more:is(:hover, :focus-visible) {
+  text-decoration-thickness: 2px;
+}
+
+#testimonials-wall {
+  scroll-margin-top: 80px;
+}
+
+/* Preserve the lavender group's outer spacing and its shared seam. */
+#testimonials-wall:not([hidden]) {
+  padding-block: 8px 24px;
+}
+
+.diaries-introduction ~ .diaries {
+  margin-top: 0;
+  padding-block: 8px 96px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 .testimonials__controls {

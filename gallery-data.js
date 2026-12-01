@@ -1,9 +1,9 @@
 /* Community gallery data (plain script, sets window.galleryItems). Add `href` to link a card to its original post.
-   media: "image" | "video"   type: "story" | "repost" | "linkedin" */
+   media: "image" | "video"   type: "story" | "linkedin" | "testimonial" */
 window.galleryItems = [
   {
     id: "story-01",
-    type: "story",
+    type: "testimonial",
     media: "image",
     src: "/assets/stories/story-01.jpg",
     alt: "Instagram story from a Brag Book reader, story 1",
@@ -23,7 +23,7 @@ window.galleryItems = [
   },
   {
     id: "repost-01",
-    type: "repost",
+    type: "story",
     media: "image",
     src: "/assets/reposts/repost-01.jpg",
     alt: "Reposted post about the Brag Book, repost 1",
@@ -63,7 +63,7 @@ window.galleryItems = [
   },
   {
     id: "repost-02",
-    type: "repost",
+    type: "story",
     media: "image",
     src: "/assets/reposts/repost-02.jpg",
     alt: "Reposted post about the Brag Book, repost 2",
@@ -104,7 +104,7 @@ window.galleryItems = [
   },
   {
     id: "repost-03",
-    type: "repost",
+    type: "story",
     media: "image",
     src: "/assets/reposts/repost-03.jpg",
     alt: "Reposted post about the Brag Book, repost 3",
@@ -154,7 +154,7 @@ window.galleryItems = [
   },
   {
     id: "repost-04",
-    type: "repost",
+    type: "story",
     media: "image",
     src: "/assets/reposts/repost-04.jpg",
     alt: "Reposted post about the Brag Book, repost 4",
@@ -174,7 +174,7 @@ window.galleryItems = [
   },
   {
     id: "story-08",
-    type: "story",
+    type: "testimonial",
     media: "image",
     src: "/assets/stories/story-08.jpg",
     alt: "Instagram story from a Brag Book reader, story 8",
@@ -234,7 +234,7 @@ window.galleryItems = [
   },
   {
     id: "story-13",
-    type: "story",
+    type: "testimonial",
     media: "image",
     src: "/assets/stories/story-13.jpg",
     alt: "Instagram story from a Brag Book reader, story 13",

@@ -14,10 +14,7 @@
 
 .faq h2 {
   margin: 0 0 40px;
-  color: var(--lmd-purple);
   text-align: center;
-  font: var(--fw-heading) var(--fs-heading) / var(--lh-heading) var(--font-heading);
-  letter-spacing: normal;
 }
 
 .faq__card {
@@ -62,7 +59,7 @@
   color: var(--lmd-purple);
   text-align: left;
   cursor: pointer;
-  font: var(--fw-subheading) var(--fs-subheading) / var(--lh-subheading) var(--font-heading);
+  font: var(--fw-subheading) 1.375rem / var(--lh-subheading) var(--font-heading);
   letter-spacing: normal;
 }
 
@@ -135,9 +132,6 @@
 .faq__answer {
   margin: 0;
   padding: 0 72px 24px 24px;
-  color: #4A4560;
-  font: var(--fw-body) var(--fs-body) / var(--lh-body) var(--font-body);
-  letter-spacing: normal;
 }
 
 @media (width < 768px) {
@@ -147,6 +141,10 @@
 
   .faq__container {
     padding-inline: 16px;
+  }
+
+  .faq__trigger {
+    font-size: 1.125rem;
   }
 
   .faq__icon {

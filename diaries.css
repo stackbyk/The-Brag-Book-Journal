@@ -1,3 +1,10 @@
+.diaries-introduction {
+  margin-top: 64px;
+  padding-block: 72px 24px;
+  background: #F6F1FF;
+  font-family: var(--font-body);
+}
+
 .diaries {
   margin-top: 64px;
   padding: 72px 0 24px;
@@ -6,9 +13,7 @@
 }
 
 .diaries__header {
-  position: relative;
   padding: 0 48px;
-  margin-bottom: 24px;
   text-align: center;
 }
 
@@ -23,37 +28,24 @@
 
 .diaries__eyebrow {
   margin: 0 0 12px;
-  color: var(--lmd-purple);
   text-transform: uppercase;
-  font-size: var(--fs-subheading);
-  font-weight: var(--fw-subheading);
-  line-height: var(--lh-subheading);
-  letter-spacing: var(--ls-uppercase);
 }
 
 .diaries__header h2 {
   margin: 0;
-  color: #1E1A33;
-  font: italic var(--fw-heading) var(--fs-heading) / var(--lh-heading) var(--font-heading);
-  letter-spacing: normal;
+  font-style: italic;
 }
 
 .diaries__intro {
   max-width: 560px;
   margin: 14px auto 0;
-  color: #4A4560;
-  font-size: var(--fs-body);
-  font-weight: var(--fw-body);
-  line-height: var(--lh-body);
-  letter-spacing: normal;
 }
 
 .diaries__scroll-controls {
-  position: absolute;
-  right: 48px;
-  bottom: 0;
   display: flex;
+  justify-content: flex-end;
   gap: 8px;
+  padding-inline: 48px;
 }
 
 .diaries__scroll-controls button {
@@ -95,7 +87,7 @@
   border-radius: 999px;
   background: transparent;
   color: var(--lmd-purple);
-  font: 500 13px var(--font-body);
+  font: var(--fw-body) 13px var(--font-body);
   cursor: pointer;
 }
 
@@ -177,12 +169,7 @@
   padding: 4px 8px;
   border-radius: 999px;
   background: var(--lmd-white);
-  color: var(--lmd-purple);
   pointer-events: none;
-  font-size: var(--fs-subheading);
-  font-weight: var(--fw-subheading);
-  line-height: var(--lh-subheading);
-  letter-spacing: normal;
 }
 
 .diaries__permalink {
@@ -190,12 +177,7 @@
   margin: 4px;
   padding: 6px 8px;
   border-radius: 8px;
-  color: var(--lmd-purple);
   text-decoration: none;
-  font-size: var(--fs-subheading);
-  font-weight: var(--fw-subheading);
-  line-height: var(--lh-subheading);
-  letter-spacing: normal;
 }
 
 .diaries__permalink:hover {
@@ -220,6 +202,10 @@
 }
 
 @media (width < 768px) {
+  .diaries-introduction {
+    padding-top: 48px;
+  }
+
   .diaries {
     padding-block: 48px 24px;
   }
@@ -229,7 +215,7 @@
   }
 
   .diaries__scroll-controls {
-    right: 16px;
+    padding-inline: 16px;
   }
 
   .diaries__row {
