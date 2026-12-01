@@ -81,10 +81,6 @@
 }
 
 /* Preserve the lavender group's outer spacing and its shared seam. */
-#testimonials-wall:not([hidden]) {
-  padding-block: 8px 24px;
-}
-
 .diaries-introduction ~ .diaries {
   margin-top: 0;
   padding-block: 8px 96px;

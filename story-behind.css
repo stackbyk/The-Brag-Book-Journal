@@ -77,7 +77,6 @@
 .story-behind__role {
   margin: 6px 0 0;
   color: var(--color-body);
-  text-transform: uppercase;
   font-size: clamp(0.875rem, 2vw, 1.125rem);
   font-weight: var(--fw-body);
   line-height: var(--lh-body);

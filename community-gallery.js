@@ -6,7 +6,6 @@ function initializeCommunityGallery(galleryItems, scriptUrl) {
   const section = document.querySelector('#testimonials-wall');
   const dialog = document.querySelector('.community-lightbox');
   const row = section.querySelector('.community-gallery__row');
-  const filters = section.querySelector('.community-gallery__filters');
   const [left, right] = section.querySelectorAll('.community-gallery__arrows button');
   const close = dialog.querySelector('.community-lightbox__close');
   const previous = dialog.querySelector('.community-lightbox__previous');
@@ -17,12 +16,7 @@ function initializeCommunityGallery(galleryItems, scriptUrl) {
   const cart = document.querySelector('.cart-drawer');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const desktopPointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const filterLabels = { all: 'All', story: 'Stories', linkedin: 'LinkedIn', testimonial: 'Customer Testimonials' };
-  const badgeLabels = { story: 'Story', linkedin: 'LinkedIn', testimonial: 'Testimonial' };
-  const typeCount = {};
   const pending = new Map();
-  let filter = 'all';
-  let fade;
   let drag;
   let suppressClick = false;
   let active;
@@ -66,41 +60,96 @@ function initializeCommunityGallery(galleryItems, scriptUrl) {
     return video;
   }
 
+  function renderWhatsAppCard(item, loading = 'lazy') {
+    const chat = document.createElement('div');
+    chat.className = 'whatsapp-card';
+    const messages = item.messages ?? [{ image: item }];
+
+    for (const { text, time, reactions, image, reply } of messages) {
+      const bubble = document.createElement('div');
+      bubble.className = 'whatsapp-card__bubble';
+      if (image) {
+        const { image: attachment, load } = makeImage(image, image.src, loading);
+        attachment.style.setProperty('--whatsapp-image-width', `${image.width}px`);
+        bubble.append(attachment);
+        load();
+      }
+      if (reply) {
+        const quote = document.createElement('blockquote');
+        quote.className = 'whatsapp-card__reply';
+        quote.textContent = reply;
+        bubble.append(quote);
+      }
+      if (text) {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        bubble.append(paragraph);
+      }
+      if (time) {
+        const timestamp = document.createElement('span');
+        timestamp.className = 'whatsapp-card__time';
+        timestamp.textContent = time;
+        bubble.append(timestamp);
+      }
+      if (reactions) {
+        const reaction = document.createElement('span');
+        reaction.className = 'whatsapp-card__reactions';
+        reaction.textContent = reactions;
+        bubble.append(reaction);
+      }
+      chat.append(bubble);
+    }
+    return chat;
+  }
+
   const cards = galleryItems.map((item, index) => {
-    const number = typeCount[item.type] = (typeCount[item.type] ?? 0) + 1;
+    if (item.media === 'chat') {
+      const card = document.createElement('article');
+      card.className = 'diaries__card community-gallery__chat';
+      card.tabIndex = 0;
+      card.setAttribute('aria-label', 'Customer chat testimonial');
+      card.setAttribute('aria-haspopup', 'dialog');
+      card.append(renderWhatsAppCard(item));
+      const entry = { item, card };
+      card.addEventListener('click', () => {
+        if (window.getSelection()?.isCollapsed !== false) open(entry);
+      });
+      card.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        open(entry);
+      });
+      row.append(card);
+      return entry;
+    }
+
     const card = document.createElement('button');
     card.type = 'button';
-    card.className = 'community-gallery__card';
-    card.style.setProperty('--community-ratio', item.width / item.height);
+    card.className = 'diaries__card community-gallery__card';
+    const isStoryImage = item.type === 'story' && item.media === 'image';
+    card.classList.toggle('community-gallery__card--screenshot', item.media === 'image');
+    card.classList.toggle('community-gallery__card--story', isStoryImage);
     card.setAttribute('aria-haspopup', 'dialog');
-    const label = { linkedin: 'LinkedIn post', story: 'story', testimonial: 'customer testimonial' }[item.type];
-    card.setAttribute('aria-label', item.media === 'video' ? 'Play story video' : `Open ${label} ${number}`);
+    card.setAttribute('aria-label', item.media === 'video' ? 'Play story video' : `Open image ${index + 1}`);
 
     const preview = document.createElement('span');
     preview.className = 'community-gallery__preview';
     card.append(preview);
-    if (badgeLabels[item.type]) {
-      const badge = document.createElement('span');
-      badge.className = 'community-gallery__badge';
-      badge.setAttribute('aria-hidden', 'true');
-      badge.textContent = badgeLabels[item.type];
-      if (item.type === 'linkedin') {
-        badge.insertAdjacentHTML('afterbegin', '<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2" fill="currentColor"/><path d="M4.4 7.1v5m0-7.5v.2m3.2 7.3v-5m0 2a2 2 0 0 1 4 0v3" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>');
-      }
-      card.append(badge);
-    }
     row.append(card);
-    const entry = { item, card, failed: false };
+    const entry = { item, card };
 
     const hydrate = () => {
       preview.classList.add('is-loading');
+      if (isStoryImage && item.width * 16 !== item.height * 9) {
+        preview.style.setProperty('--story-frame-source', `url(${JSON.stringify(asset(item.src))})`);
+        preview.classList.add('community-gallery__preview--story-fill');
+      }
       const { image, load } = makeImage(item, item.media === 'video' ? item.poster : item.src);
       image.addEventListener('load', () => {
         preview.classList.remove('is-loading');
         preview.classList.add('is-loaded');
       }, { once: true });
       image.addEventListener('error', () => {
-        entry.failed = true;
         card.hidden = true;
         updateScroll();
         if (dialog.open) {
@@ -140,54 +189,53 @@ function initializeCommunityGallery(galleryItems, scriptUrl) {
 
   const visibleCards = () => cards.filter(({ card }) => !card.hidden);
 
-  for (const [type, label] of Object.entries(filterLabels)) {
-    if (type !== 'all' && !typeCount[type]) continue;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = label;
-    button.setAttribute('aria-pressed', String(type === filter));
-    button.addEventListener('click', () => {
-      if (type === filter) return;
-      filter = type;
-      for (const tab of filters.children) tab.setAttribute('aria-pressed', String(tab === button));
-      for (const entry of cards) entry.card.hidden = entry.failed || (type !== 'all' && entry.item.type !== type);
-      row.scrollTo({ left: 0, behavior: 'instant' });
-      updateScroll();
-      fade?.cancel();
-      if (!reducedMotion.matches) fade = row.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
-    });
-    filters.append(button);
-  }
-
   function updateScroll() {
+    // Offscreen cards must not set the cross-size of the visible row.
+    const start = row.getBoundingClientRect().left + row.clientLeft;
+    const end = start + row.clientWidth;
+    let height = 0;
+    for (const { card } of visibleCards()) {
+      const bounds = card.getBoundingClientRect();
+      if (bounds.right > start + 1 && bounds.left < end - 1) {
+        height = Math.max(height, bounds.height);
+      }
+    }
+    const scrollbarHeight = row.offsetHeight - row.clientHeight;
+    const visibleHeight = height ? `${Math.ceil(height + scrollbarHeight)}px` : '';
+    if (row.style.getPropertyValue('--community-visible-height') !== visibleHeight) {
+      row.style.setProperty('--community-visible-height', visibleHeight);
+    }
+
     const distance = row.scrollWidth - row.clientWidth;
     left.disabled = row.scrollLeft <= 1;
     right.disabled = distance - row.scrollLeft <= 1;
   }
 
-  function scrollCards(direction, step = 3) {
+  function scrollCards(direction) {
     const showing = visibleCards();
     if (!showing.length) return;
     const first = showing[0].card.offsetLeft;
     const offsets = showing.map(({ card }) => card.offsetLeft - first);
     const current = offsets.reduce((nearest, offset, index) =>
       Math.abs(row.scrollLeft - offset) < Math.abs(row.scrollLeft - offsets[nearest]) ? index : nearest, 0);
-    const target = Math.max(0, Math.min(offsets.length - 1, current + direction * step));
+    const target = Math.max(0, Math.min(offsets.length - 1, current + direction));
     row.scrollTo({ left: offsets[target], behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   }
 
   left.addEventListener('click', () => scrollCards(-1));
   right.addEventListener('click', () => scrollCards(1));
   row.addEventListener('scroll', updateScroll, { passive: true });
-  new ResizeObserver(updateScroll).observe(row);
+  const scrollSizeObserver = new ResizeObserver(updateScroll);
+  scrollSizeObserver.observe(row);
+  for (const { card } of cards) scrollSizeObserver.observe(card);
   row.addEventListener('keydown', (event) => {
     if (event.target !== row || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
-    scrollCards(event.key === 'ArrowLeft' ? -1 : 1, 1);
+    scrollCards(event.key === 'ArrowLeft' ? -1 : 1);
   });
 
   row.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('.community-gallery__chat')) return;
     suppressClick = false;
     drag = { id: event.pointerId, x: event.clientX, start: row.scrollLeft };
   });
@@ -247,8 +295,15 @@ function initializeCommunityGallery(galleryItems, scriptUrl) {
     clearStage();
     active = entry;
     const { item } = entry;
-    stage.style.setProperty('--community-ratio', item.width / item.height);
-    if (item.media === 'video') {
+    if (item.media !== 'chat') {
+      stage.style.setProperty('--community-ratio', item.width / item.height);
+      stage.style.setProperty('--community-native-width', `${item.width}px`);
+    }
+    stage.classList.toggle('community-lightbox__media--screenshot', item.media === 'image');
+    stage.classList.toggle('community-lightbox__media--chat', item.media === 'chat');
+    if (item.media === 'chat') {
+      stage.append(renderWhatsAppCard(item, 'eager'));
+    } else if (item.media === 'video') {
       const video = makeVideo(item);
       video.controls = true;
       video.autoplay = true;
@@ -265,7 +320,8 @@ function initializeCommunityGallery(galleryItems, scriptUrl) {
     const { showing, index } = updateViewerControls();
     for (const offset of [-1, 1]) {
       const neighbor = showing[(index + offset + showing.length) % showing.length]?.item;
-      if (neighbor && neighbor !== item) new Image().src = asset(neighbor.poster ?? neighbor.src);
+      const source = neighbor?.poster ?? neighbor?.src ?? neighbor?.messages?.find((message) => message.image)?.image.src;
+      if (source && neighbor !== item) new Image().src = asset(source);
     }
   }
 
@@ -343,7 +399,6 @@ function initializeCommunityGallery(galleryItems, scriptUrl) {
   stage.addEventListener('lostpointercapture', () => { swipe = undefined; });
   reducedMotion.addEventListener('change', () => {
     if (!reducedMotion.matches) return;
-    fade?.cancel();
     stopPreview();
   });
 }

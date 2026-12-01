@@ -1,28 +1,10 @@
 .community-gallery {
-  --community-gutter: 48px;
-  --community-card-height: 460px;
   margin-top: 0;
-  padding: 8px 0 96px;
+  padding: 8px 0 0;
   background: #F6F1FF;
   font-family: var(--font-body);
 }
 
-.community-gallery__controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
-  padding-inline: var(--community-gutter);
-}
-
-.community-gallery__arrows {
-  display: flex;
-  flex: none;
-  gap: 8px;
-}
-
-.community-gallery__arrows button,
 .community-lightbox button {
   display: grid;
   place-items: center;
@@ -37,59 +19,26 @@
   cursor: pointer;
 }
 
-.community-gallery__arrows button:not(:disabled):hover,
 .community-lightbox button:not(:disabled):hover {
   background: var(--lmd-purple);
   color: var(--lmd-white);
 }
 
-.community-gallery__arrows button:disabled,
 .community-lightbox button:disabled {
   opacity: 0.45;
   cursor: default;
 }
 
-.community-gallery__filters {
-  display: flex;
-  min-width: 0;
-  gap: 8px;
-}
-
-.community-gallery__filters button {
-  flex: none;
-  height: 36px;
-  padding-inline: 16px;
-  border: 1px solid var(--lmd-purple);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--lmd-purple);
-  font: var(--fw-body) 13px var(--font-body);
-  cursor: pointer;
-}
-
-.community-gallery__filters button[aria-pressed="false"]:hover {
-  background: var(--lmd-lavender);
-}
-
-.community-gallery__filters button[aria-pressed="true"] {
-  background: var(--lmd-purple);
-  color: var(--lmd-white);
-}
-
 .community-gallery__row {
-  display: flex;
-  gap: 16px;
-  padding: 8px var(--community-gutter) 12px;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-padding-inline: var(--community-gutter);
-  scroll-snap-type: x mandatory;
-  scrollbar-color: var(--lmd-purple) var(--lmd-lavender);
-  scrollbar-width: thin;
-}
-
-.community-gallery__row.is-dragging {
-  scroll-snap-type: none;
+  --community-card-width: min(370px, 85vw);
+  align-items: flex-start;
+  height: auto;
+  min-height: 0;
+  max-height: var(--community-visible-height, none);
+  overflow-y: hidden;
+  padding-bottom: 12px;
+  padding-inline-end: 20px;
+  scroll-snap-type: x proximity;
 }
 
 .community-gallery__row.is-dragging * {
@@ -97,20 +46,14 @@
   user-select: none;
 }
 
-.community-gallery__card {
-  position: relative;
-  box-sizing: border-box;
-  flex: none;
+.community-gallery__row > .diaries__card {
+  width: var(--community-card-width);
+  height: auto;
   min-width: 0;
-  width: auto;
-  height: var(--community-card-height);
-  aspect-ratio: var(--community-ratio);
-  padding: 3px;
-  overflow: hidden;
-  border: 1px solid #E5E0EE;
-  border-radius: 16px;
-  background: var(--lmd-white);
-  scroll-snap-align: start;
+}
+
+.community-gallery__card {
+  padding: 0;
   cursor: pointer;
 }
 
@@ -118,7 +61,6 @@
   position: relative;
   display: block;
   width: 100%;
-  height: 100%;
   overflow: hidden;
   border-radius: 12px;
   background: var(--lmd-lavender);
@@ -152,12 +94,17 @@
   pointer-events: none;
 }
 
+.community-gallery__preview img {
+  position: static;
+  height: auto;
+  max-height: calc(var(--community-card-width) * 1.25);
+}
+
 .community-gallery__preview:not(.is-loaded) img,
 .community-gallery__card:not(.is-previewing) video {
   visibility: hidden;
 }
 
-.community-gallery__badge,
 .community-gallery__play {
   position: absolute;
   top: 12px;
@@ -169,12 +116,6 @@
   border-radius: 999px;
   background: var(--lmd-white);
   pointer-events: none;
-}
-
-.community-gallery__badge {
-  left: 12px;
-  padding-inline: 8px;
-  text-transform: uppercase;
 }
 
 .community-gallery__play {
@@ -267,30 +208,172 @@ html:has(.community-lightbox[open]) {
 .community-lightbox__previous { left: 12px; }
 .community-lightbox__next { right: 12px; }
 
-.community-gallery__card:hover {
-  box-shadow: 0 8px 18px rgba(71, 44, 125, 0.18);
+.community-lightbox__media--screenshot {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
-@media (width < 640px), (hover: none), (pointer: coarse) {
-  .community-gallery__arrows {
-    display: none;
-  }
+.community-gallery__card--screenshot .community-gallery__preview {
+  background: var(--lmd-white);
 }
 
-@media (width < 768px) {
-  .community-gallery {
-    --community-gutter: 16px;
-    --community-card-height: 380px;
-  }
+.community-gallery__card--screenshot .community-gallery__preview::before {
+  content: none;
 }
 
-@media (width < 640px) {
-  .community-gallery__filters {
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 5px;
-    margin: -5px;
-  }
+.community-gallery__card--screenshot img {
+  object-fit: scale-down;
+  object-position: center top;
+}
+
+.community-gallery__card--story {
+  aspect-ratio: 9 / 16;
+  border: 0;
+}
+
+.community-gallery__card--story .community-gallery__preview {
+  height: 100%;
+  border-radius: inherit;
+  isolation: isolate;
+}
+
+.community-gallery__preview--story-fill::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--story-frame-source) center / cover no-repeat;
+  filter: blur(24px);
+  transform: scale(1.2);
+  content: "";
+}
+
+.community-gallery__card--story img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  image-rendering: auto;
+}
+
+.community-lightbox__media--screenshot img {
+  position: static;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.community-lightbox__media--screenshot {
+  width: min(92vw, calc((90dvh - 44px) * var(--community-ratio)), var(--community-native-width));
+}
+
+.community-gallery__chat {
+  cursor: text;
+}
+
+.community-gallery__chat .whatsapp-card {
+  gap: 7px;
+  padding: 16px;
+}
+
+.community-gallery__chat .whatsapp-card__bubble {
+  width: fit-content;
+}
+
+.community-gallery__chat .whatsapp-card__bubble:last-child {
+  margin-bottom: 0;
+}
+
+.community-gallery__chat img[src$="story-04-shared-image.png"] {
+  width: min(60%, var(--whatsapp-image-width));
+}
+
+.community-lightbox__media--chat {
+  width: min(420px, 92vw);
+  max-height: calc(90dvh - 44px);
+  aspect-ratio: auto;
+  overflow: auto;
+  border-radius: 16px;
+  background: transparent;
+}
+
+.whatsapp-card {
+  box-sizing: border-box;
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+  padding: clamp(16px, 3vw, 20px);
+  border-radius: 16px;
+  background-color: #efeae2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='76' viewBox='0 0 86 76'%3E%3Cg fill='none' stroke='%23111b21' stroke-width='1.2' opacity='.07'%3E%3Cpath d='M8 13h14a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-7l-5 4v-4H8a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4Zm50 30 13 4-7 10-6-14ZM40 57h8m-4-4v8m25-46h8m-4-4v8'/%3E%3Ccircle cx='43' cy='23' r='5'/%3E%3Ccircle cx='16' cy='54' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  color: #111b21;
+  font: 400 0.9375rem / 1.4 "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.whatsapp-card__bubble {
+  position: relative;
+  justify-self: start;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 8px 10px 6px;
+  border-radius: 2px 8px 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  overflow-wrap: anywhere;
+}
+
+.whatsapp-card__bubble p,
+.whatsapp-card__reply {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.whatsapp-card__reply {
+  margin-bottom: 6px;
+  padding: 4px 6px;
+  border-inline-start: 2px solid #667781;
+  font-size: 0.875em;
+}
+
+.whatsapp-card__time {
+  display: block;
+  margin-top: 2px;
+  color: #667781;
+  font-size: 11px;
+  text-align: right;
+}
+
+.whatsapp-card__bubble:has(.whatsapp-card__reactions) {
+  margin-bottom: 12px;
+}
+
+.whatsapp-card__reactions {
+  position: absolute;
+  bottom: -12px;
+  left: 7px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(11, 20, 26, 0.18);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.whatsapp-card img {
+  display: block;
+  width: min(100%, var(--whatsapp-image-width));
+  height: auto;
+  margin-bottom: 4px;
+  border-radius: 5px;
+  object-fit: contain;
+  image-rendering: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

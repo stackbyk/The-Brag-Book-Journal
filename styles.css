@@ -71,8 +71,7 @@ h6 { font-size: var(--fs-h6); }
 
 .type-subheading,
 .product-accordion__trigger,
-.diaries__badge,
-.community-gallery__badge {
+.diaries__badge {
   color: var(--color-subheading);
   font: var(--fw-subheading) var(--fs-subheading) / var(--lh-subheading) var(--font-body);
   letter-spacing: var(--ls-uppercase);
@@ -370,15 +369,19 @@ main {
   font-weight: 500;
 }
 
+.product-purchase__original,
+.product-purchase__saving {
+  font-size: 18px;
+  line-height: var(--lh-body);
+}
+
 .product-purchase__original {
   color: var(--color-body);
-  font-size: 18px;
 }
 
 .product-purchase__saving {
   white-space: nowrap;
   color: var(--lmd-purple);
-  font-size: 15px;
 }
 
 .product-purchase__note {

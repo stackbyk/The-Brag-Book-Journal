@@ -17,9 +17,10 @@
     { code: 'Dd86Z05D4Mw', type: 'post' },
   ];
 
-  const row = document.querySelector('.diaries__row');
-  const filters = document.querySelector('.diaries__filters');
-  const [scrollLeft, scrollRight] = document.querySelectorAll('.diaries__scroll-controls button');
+  const section = document.querySelector('.diaries');
+  const row = section.querySelector('.diaries__row');
+  const filters = section.querySelector('.diaries__filters');
+  const [scrollLeft, scrollRight] = section.querySelectorAll('.diaries__scroll-controls button');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const types = { reel: 'Reels', carousel: 'Carousels', post: 'Posts' };
   const labels = { reel: 'Reel', carousel: 'Carousel' };
